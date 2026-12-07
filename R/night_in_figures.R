@@ -150,8 +150,6 @@ draw_night_in_figures <- function(series, spec, story, directory = "figures") {
   paths <- setNames(file.path(directory, names(charts)), names(charts))
   for (name in names(charts)) {
     ggsave(paste0(paths[[name]], ".png"), charts[[name]], width = 8.6, height = 4.2, dpi = 200, bg = bg)
-    ggsave(paste0(paths[[name]], ".svg"), charts[[name]], width = 8.6, height = 4.2,
-           device = svglite::svglite, bg = bg)
   }
   paths
 }

@@ -58,15 +58,3 @@ combine_annual_inputs <- function(spending, cpi, population, basket, spec, takeu
   annual$price_rel_t <- (annual$cpi_out_t / annual$cpi_all_t) / (annual$cpi_out_t[1L] / annual$cpi_all_t[1L])
   annual
 }
-
-write_annual_series <- function(series, spending, spec, path) {
-  for (key in unique(spending$code)) {
-    rows <- spending[spending$code == key, ]
-    stopifnot(identical(rows$fye, spec$years))
-    code <- if (key == "Total expenditure") "total" else gsub(".", "_", key, fixed = TRUE)
-    columns <- paste0("a1_", code, c("_gbp_week", "_recording_hh", "_se_pct"))
-    series[columns] <- rows[c("spend_week", "recording_households", "se_pct")]
-  }
-  dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
-  write.csv(series, path, row.names = FALSE, na = "")
-}

@@ -158,7 +158,6 @@ print_table <- function(data) {
       '\n</div>\n\n', sep = "")
 }
 
-write_annual_series(series, spending, spec, "data/derived/series.csv")
 figures <- draw_night_in_figures(series, spec, list(
   weekly_paths = list(
     "Activity proxy" = annual_outings / story$weeks_per_year,
@@ -326,7 +325,7 @@ print_table(data.frame(
 - **Diary shares.** Each share uses the published number of survey households that recorded the item at least once in their two-week diary, divided by the published sample count. The total recording count matches the separately printed sample size in all `r nrow(series)` tables. [Family Spending Table A1, 2015](data/raw/a1_financialyearending2015.xls) · [Family Spending Table A1, 2025](data/raw/spending_fye2025.xlsx)
 - **Household counts.** National accounts catering is divided by the ONS April to June household estimate for each named year. [ONS household counts, Table 5](data/raw/families_and_households_2025.xlsx)
 
-[Annual CSV](data/derived/series.csv) · [Source register](data/sources.csv)
+[Source register](data/sources.csv)
 
 </details>
 
