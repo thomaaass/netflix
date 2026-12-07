@@ -2,19 +2,9 @@
 night_in_spec <- list(
   years = 2015:2025,
   covid_years = 2021:2022,
-  pre_covid_years = 2015:2020, # Compare the first and last March-ending observations.
+  pre_covid_years = 2015:2020,
   days_per_year = 365,
-  days_per_week = 7L, # Show adult outings per week as a second reporting unit.
-  cost_out_0 = c(central = 25, lower = 15, higher = 40),
-  price_elasticity = c(central = -0.75, low = -0.3, high = -1.4),
-  streaming_shares = c(0.25, 0.5, 0.75),
-  fallback_share = 0.5,
-  share_tolerance = 0.25,
-  takeup_regressors = c(any = "d_takeup_any_t", netflix = "d_takeup_netflix_t", survey = "d_streaming_t"),
-  expected_outing_share = c(0.03, 0.40),
-  expected_real_price_rise = c(0, 0.20),
-  income_source = "chitnis_sorrell_2015.pdf",
-  streaming_line = "9.4.3.6",
+  days_per_week = 7L,
   all_items = "D7BT",
   spending_files = c(
     sprintf("a1_financialyearending%d.xls", 2015:2018),
@@ -23,26 +13,12 @@ night_in_spec <- list(
   )
 )
 
+# The six going-out activities, their Family Spending lines and the CPI class used for each price.
 outing_lines <- data.frame(
   code = c("11.1.1", "11.1.2", "9.4.2.1", "9.4.2.2", "9.4.1.1", "9.4.4.1"),
-  label = c(
-    "Restaurant and café meals",
-    "Alcoholic drinks away from home",
-    "Cinema",
-    "Theatre, concerts and shows",
-    "Spectator sports",
-    "Clubs, dances, discos and bingo"
-  ),
+  label = c("Restaurant or café meals", "Alcoholic drinks out", "Cinema visits",
+            "Theatre, concerts and shows", "Spectator sports", "Clubs, dances and bingo"),
   cpi = c("D7EW", "D7EW", "D7FI", "D7FI", "D7FH", "D7FH"),
-  match_reason = c(
-    "Restaurant and café prices, including pub meals",
-    "The catering class also covers on-trade drinks",
-    "Cinema admission falls within cultural services",
-    "Theatre and concerts fall within cultural services",
-    "Sporting attendance falls within recreational and sporting services",
-    "Recreational admission proxy. This spending line has no exact CPI class"
-  ),
-  income_group = c(rep("restaurants", 2), rep("recreation", 4)),
   stringsAsFactors = FALSE
 )
 
@@ -84,36 +60,18 @@ diary_report_spec <- list(
   meal_line = "11.1.1", drink_line = "11.1.2"
 )
 
-# Prefer one publisher's monthly UK admissions with full April–March coverage.
-# Sum the months before dividing by the existing household count. Use calendar
-# years only if a full monthly run is unavailable. Calculate cash per visit
-# only if the same table gives equivalent UK box office takings.
-cinema_report_spec <- list(
-  early_file = "ukca_annual_report_2015.pdf", early_page = 7L,
-  monthly_file = "ukca_monthly_admissions_2016_2025.html",
-  period = "Year to March"
-)
-
-report_years <- c(2015L, 2020L, 2025L)
-# Count outings per household per year as the sum of six activities. For the
-# Family Spending lines, count one occasion per recording household per
-# two-week diary, including cinema. Museums, zoos and
-# attractions are left out as mainly family day trips.
-# Apply the earlier price elasticity to the fixed-basket relative price.
-# Assume one displaced outing per quarter per additional streaming household.
-# Add this displacement back at each year's observed conditions to show how
-# outings would differ if streaming reach stayed at its 2015 level.
+# Count outings per household per year as the sum of the six activities: one
+# occasion per recording household per two-week diary. Museums, zoos and
+# attractions are left out as mainly family day trips. Apply the price
+# elasticity to the fixed-basket relative price. Assume four displaced outings a
+# year per additional streaming household, added back at each year's observed
+# conditions to show outings at 2015 streaming reach.
 going_out_story_spec <- list(
-  activity_lines = data.frame(
-    label = c("Restaurant or café meals", "Alcoholic drinks out", "Cinema visits",
-              "Theatre, concerts and shows", "Spectator sports", "Clubs, dances and bingo"),
-    code = c("11.1.1", "11.1.2", "9.4.2.1", "9.4.2.2", "9.4.1.1", "9.4.4.1"),
-    diary = c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE)
-  ),
   activity_period_years = c(2015L, 2020L, 2022L, 2025L),
   diary_days = 14L,
   weeks_per_year = 52,
-  price_elasticity = night_in_spec$price_elasticity[["central"]],
+  # Law, Smith and Cornelsen (2022), restaurant food and non-alcoholic drinks.
+  price_elasticity = -0.75,
   displaced_outings_per_year = 4L,
   cost_per_household_outing = 40,
   entertainment_codes = outing_lines$code[startsWith(outing_lines$code, "9.")]
@@ -148,58 +106,14 @@ barb_takeup_spec <- list(
   )
 )
 
-# Compare Netflix spending at the two March endpoints only. Annualise the
-# March Standard monthly list price times the same Q1 Barb access count,
-# divide by the main ONS household estimates, and deflate with all-items CPI.
-# Use the published two-screen HD tariff before the May 2015 increase, and
-# the nominal March 2025 column of Ofcom's price file. Change only the net
-# deduction. The main stay-in cost, split and timing estimates use v2 inputs.
-netflix_deduction_spec <- list(
-  quarter = "Q1", months_per_year = 12L,
+# Netflix Standard monthly list prices in March. The 2015 price is the
+# two-screen HD tariff before the May 2015 increase; 2021 to 2025 come from
+# Ofcom's nominal price table. Ofcom's 2020 pricing report says Standard rose by
+# £1 to £8.99 in October 2019, which sets March 2019 at £7.99 and March 2020 at
+# £8.99. Ofcom does not report the March 2016 to 2018 prices.
+netflix_price_spec <- list(
   early_source = "ofcom_netflix_case_study_2014.pdf", early_page = 6L,
   recent_source = "ofcom_pricing_2025_data.csv", recent_plan = "Netflix Standard",
-  # Ofcom's 2020 pricing report says Standard rose by £1 to £8.99 in October 2019,
-  # which sets March 2019 at £7.99 and March 2020 at £8.99. Ofcom does not report
-  # the March 2016 to 2018 prices.
   rise_source = "ofcom_pricing_trends_2020.pdf",
   rise_text = "standard \\(up £1 to £8.99\\)"
 )
-
-# Sum the four seasonally unadjusted ONS household-sector B.6g quarters to
-# March. Divide by the same all-household estimate used in the main model and
-# deflate with its all-items CPI. Keep the same income elasticity, price path
-# and adult counts. Only replace the income series in the comparison split.
-disposable_income_spec <- list(file = "ons_habn_202609.csv", series = "HABN", gbp_per_unit = 1e6)
-
-# Use printed household percentages (including Ofcom's whole-percent chart
-# labels) where available. Convert counts using same-quarter Barb household
-# totals or the implied total from Barb's counts and published overall access
-# share. For Q3 2022 use the next quarter's implied total, as its Barb release
-# reports counts for both quarters and only a Q4 percentage. Retain that flag.
-
-# The Netflix proxy would use the sum of quarterly homes with access times the
-# corresponding nominal list prices, divided by households. Barb has missing
-# quarters, and the early Ofcom monthly list-price history appears in a chart.
-# Use the survey line throughout, including its pre-2019 rental-only label.
-#
-# The outing-price basket is weighted by base-year expenditure shares after
-# rebasing the class indices to the FYE 2015 averages. Income elasticities are
-# weighted by the same spending mix, mapping meals and away-from-home drinks to
-# restaurants and hotels and the five admissions lines to recreation and culture.
-#
-# Attribute changes in this order: the price gap, then the income multiplier,
-# then the unexplained shift. Apply the same adult count to all three paths in
-# each year. Account separately for different counts when comparing households.
-#
-# Use changes since FYE 2015 for each timing regressor. Only the any-service
-# fit B can replace the fixed share. Netflix is a check. The survey line is a
-# comparison with the 2019 classification break. For every scenario refit
-# both models with and without COVID years. Show fit A's raw implied share,
-# including values outside [0, 1], as the comparison without a time trend.
-# Preserve signed outputs. An end-year shift at or below zero gives no evidence
-# of an unexplained fall.
-#
-# Report the pre-COVID endpoint alongside the two decade endpoints. Show the
-# signed net range at 25%, 50% and 75% with the central price elasticity. For
-# the waterfall use the existing end-year effects, with the adult count last
-# in the display. Align take-up and outings panels on the same year axis.

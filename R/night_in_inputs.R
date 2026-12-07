@@ -21,7 +21,7 @@ published_number <- function(value) {
 }
 
 read_family_spending <- function(spec, lines, raw = "data/raw") {
-  keys <- c(lines$code, spec$streaming_line, "Total expenditure", catering_report_spec$survey_line)
+  keys <- c(lines$code, "Total expenditure", catering_report_spec$survey_line)
   do.call(rbind, lapply(seq_along(spec$years), function(i) {
     year <- spec$years[i]
     path <- file.path(raw, spec$spending_files[i])
@@ -102,37 +102,6 @@ read_ons_catering <- function(spec, catering = catering_report_spec, raw = "data
   data.frame(fye = spec$years, cash_gbp = totals["cash", ], volume_gbp = totals["volume", ])
 }
 
-read_cinema_admissions <- function(spec, cinema = cinema_report_spec, raw = "data/raw") {
-  early_page <- pdftools::pdf_text(file.path(raw, cinema$early_file))[[cinema$early_page]]
-  early_lines <- strsplit(early_page, "\n", fixed = TRUE)[[1L]]
-  early_header <- strsplit(grep("^Month +[0-9]{4}", early_lines, value = TRUE), " +")
-  stopifnot(length(early_header) == 1L)
-  month_pattern <- paste0("^(", paste(month.name, collapse = "|"), ") +[0-9]")
-  early_rows <- grep(month_pattern, early_lines, value = TRUE)
-  early <- do.call(rbind, strsplit(trimws(early_rows), " +"))
-
-  html <- paste(readLines(file.path(raw, cinema$monthly_file), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-  tables <- regmatches(html, gregexpr("(?s)<table\\b[^>]*>.*?</table>", html, perl = TRUE))[[1L]]
-  table <- grep(">January</td>", tables, fixed = TRUE, value = TRUE)
-  stopifnot(length(table) == 1L)
-  rows <- regmatches(table, gregexpr("(?s)<tr\\b[^>]*>.*?</tr>", table, perl = TRUE))[[1L]]
-  cells <- regmatches(rows, gregexpr("(?s)<t[dh]\\b[^>]*>.*?</t[dh]>", rows, perl = TRUE))
-  recent <- do.call(rbind, lapply(cells, function(row) trimws(gsub("<[^>]*>", "", row))))
-  stopifnot(recent[1L, 1L] == "Month", identical(early[, 1L], month.name))
-  recent_months <- recent[recent[, 1L] %in% month.name, , drop = FALSE]
-  stopifnot(identical(recent_months[, 1L], month.name))
-
-  headers <- c(early_header[[1L]][2:3], recent[1L, -1L])
-  stopifnot(all(grepl("^[0-9]{4}$", headers)), !anyDuplicated(headers))
-  counts <- cbind(early[, 2:3], recent_months[, -1L, drop = FALSE])
-  counts <- matrix(published_number(counts), nrow = length(month.name), dimnames = list(month.name, headers))
-  stopifnot(all(is.finite(counts) & counts >= 0))
-  admissions <- vapply(spec$years, function(year) {
-    sum(counts[4:12, as.character(year - 1L)], counts[1:3, as.character(year)])
-  }, numeric(1L))
-  data.frame(fye = spec$years, cinema_admissions_t = admissions)
-}
-
 read_annual_cpi <- function(spec, lines, raw = "data/raw") {
   text <- readLines(file.path(raw, "mm23.csv"), encoding = "UTF-8", warn = FALSE)
   ids <- scan(text = text[2L], what = character(), sep = ",", quiet = TRUE)
@@ -193,36 +162,6 @@ read_household_size <- function(year, raw = "data/raw") {
   size <- published_number(sheet[row, column])
   stopifnot(is.finite(size), size > 1)
   size
-}
-
-read_income_elasticities <- function(spec, raw = "data/raw") {
-  pages <- pdftools::pdf_text(file.path(raw, spec$income_source))
-  page <- pages[grepl("Table 8 Total expenditure elasticities", pages, fixed = TRUE)]
-  stopifnot(length(page) == 1L, grepl("Recreation +Restaurants", page))
-  rows <- strsplit(page, "\n", fixed = TRUE)[[1L]]
-  table_row <- which(trimws(rows) == "Expenditure")
-  stopifnot(length(table_row) == 1L, trimws(rows[table_row + 2L]) == "elasticity")
-  estimates <- published_number(strsplit(trimws(rows[table_row + 1L]), "[[:space:]]+")[[1]])
-  stopifnot(length(estimates) == 12L, all(is.finite(estimates)))
-  c(restaurants = estimates[9L], recreation = estimates[8L])
-}
-
-read_disposable_income <- function(spec, income = disposable_income_spec, raw = "data/raw") {
-  data <- read.csv(file.path(raw, income$file), header = FALSE, colClasses = "character",
-                   col.names = c("period", "value"))
-  stopifnot(
-    identical(data$value[data$period == "CDID"], income$series),
-    grepl("Households (S.14)", data$value[data$period == "Title"], fixed = TRUE),
-    grepl("Current price: £m: NSA", data$value[data$period == "Title"], fixed = TRUE),
-    !anyDuplicated(data$period)
-  )
-  annual_gbp <- vapply(spec$years, function(year) {
-    quarters <- c(paste(year - 1L, paste0("Q", 2:4)), paste(year, "Q1"))
-    amounts <- published_number(data$value[match(quarters, data$period)])
-    stopifnot(all(is.finite(amounts) & amounts > 0))
-    sum(amounts) * income$gbp_per_unit
-  }, numeric(1L))
-  data.frame(fye = spec$years, disposable_income_nominal_uk_t = annual_gbp)
 }
 
 read_barb_release <- function(release, quarters, raw) {
