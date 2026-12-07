@@ -1,0 +1,2 @@
+# Preserve source file bytes across checkouts.
+data/raw/** -text -diff

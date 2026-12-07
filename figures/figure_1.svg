@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='619.20pt' height='302.40pt' viewBox='0 0 619.20 302.40'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FAF5EC;'/>
+<defs>
+  <clipPath id='cpMC4wMHw2MTkuMjB8MC4wMHwzMDIuNDA='>
+    <rect x='0.00' y='0.00' width='619.20' height='302.40' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw2MTkuMjB8MC4wMHwzMDIuNDA=)'>
+<rect x='0.00' y='-0.000000000000057' width='619.20' height='302.40' style='stroke-width: 1.16; stroke: none; fill: #FAF5EC;' />
+</g>
+<defs>
+  <clipPath id='cpNTIuOTZ8NjAzLjI2fDMwLjkwfDI0NC45Mw=='>
+    <rect x='52.96' y='30.90' width='550.30' height='214.03' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTIuOTZ8NjAzLjI2fDMwLjkwfDI0NC45Mw==)'>
+<rect x='52.96' y='30.90' width='550.30' height='214.03' style='stroke-width: 1.16; stroke: none; fill: #FAF5EC;' />
+<polyline points='52.96,235.46 603.26,235.46 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='52.96,194.66 603.26,194.66 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='52.96,153.85 603.26,153.85 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='52.96,113.04 603.26,113.04 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='52.96,72.24 603.26,72.24 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='52.96,31.43 603.26,31.43 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<rect x='283.08' y='30.90' width='79.35' height='214.03' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E2DED2; fill-opacity: 0.70;' />
+<line x1='64.86' y1='235.46' x2='461.62' y2='235.46' style='stroke-width: 0.85; stroke: #A6A09A; stroke-dasharray: 4.55,4.55; stroke-linecap: butt;' />
+<polyline points='64.86,235.46 104.54,235.02 144.21,230.53 183.89,218.86 223.56,209.27 263.24,201.76 302.91,198.97 342.59,181.32 382.27,134.96 421.94,106.12 461.62,93.43 ' style='stroke-width: 1.81; stroke: #2F5D8A; stroke-linecap: butt;' />
+<polyline points='64.86,235.46 104.54,227.96 144.21,216.67 183.89,204.54 223.56,192.37 263.24,179.69 302.91,173.28 342.59,155.27 382.27,115.24 421.94,73.80 461.62,46.05 ' style='stroke-width: 1.81; stroke: #1F4A3A; stroke-linecap: butt;' />
+<circle cx='64.86' cy='235.46' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='104.54' cy='227.96' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='144.21' cy='216.67' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='183.89' cy='204.54' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='223.56' cy='192.37' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='263.24' cy='179.69' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='302.91' cy='173.28' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='342.59' cy='155.27' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='382.27' cy='115.24' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='421.94' cy='73.80' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='461.62' cy='46.05' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='64.86' cy='235.46' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='104.54' cy='235.02' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='144.21' cy='230.53' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='183.89' cy='218.86' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='223.56' cy='209.27' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='263.24' cy='201.76' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='302.91' cy='198.97' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='342.59' cy='181.32' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='382.27' cy='134.96' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='421.94' cy='106.12' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<circle cx='461.62' cy='93.43' r='2.59' style='stroke-width: 0.71; stroke: #2F5D8A; fill: #2F5D8A;' />
+<text x='468.36' y='49.41' style='font-size: 9.39px;fill: #1F4A3A; font-family: "Arial";' textLength='71.45px' lengthAdjust='spacingAndGlyphs'>Going-out basket</text>
+<text x='468.36' y='96.79' style='font-size: 9.39px;fill: #2F5D8A; font-family: "Arial";' textLength='81.83px' lengthAdjust='spacingAndGlyphs'>All consumer prices</text>
+</g>
+<g clip-path='url(#cpMC4wMHw2MTkuMjB8MC4wMHwzMDIuNDA=)'>
+<text x='47.58' y='239.22' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='47.58' y='198.41' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='16.75px' lengthAdjust='spacingAndGlyphs'>110</text>
+<text x='47.58' y='157.61' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>120</text>
+<text x='47.58' y='116.80' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>130</text>
+<text x='47.58' y='76.00' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>140</text>
+<text x='47.58' y='35.19' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>150</text>
+<text x='64.86' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2015</text>
+<text x='104.54' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2016</text>
+<text x='144.21' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2017</text>
+<text x='183.89' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2018</text>
+<text x='223.56' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2019</text>
+<text x='263.24' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2020</text>
+<text x='302.91' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2021</text>
+<text x='342.59' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2022</text>
+<text x='382.27' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2023</text>
+<text x='421.94' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2024</text>
+<text x='461.62' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text x='328.11' y='271.62' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='112.95px' lengthAdjust='spacingAndGlyphs'>Year ending in March</text>
+<text transform='translate(24.54,137.92) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='137.95px' lengthAdjust='spacingAndGlyphs'>Year to March 2015 = 100</text>
+<text x='52.96' y='21.98' style='font-size: 14.00px; font-weight: bold;fill: #1A1A1A; font-family: "Arial";' textLength='251.94px' lengthAdjust='spacingAndGlyphs'>The same going-out basket cost more</text>
+<text x='52.96' y='288.56' style='font-size: 9.00px;fill: #6E6E6E; font-family: "Arial";' textLength='355.00px' lengthAdjust='spacingAndGlyphs'>Source data from ONS consumer prices and fixed 2015 Family Spending basket weights.</text>
+</g>
+</g>
+</svg>

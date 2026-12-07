@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='619.20pt' height='302.40pt' viewBox='0 0 619.20 302.40'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FAF5EC;'/>
+<defs>
+  <clipPath id='cpMC4wMHw2MTkuMjB8MC4wMHwzMDIuNDA='>
+    <rect x='0.00' y='0.00' width='619.20' height='302.40' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw2MTkuMjB8MC4wMHwzMDIuNDA=)'>
+<rect x='-0.000000000000064' y='-0.000000000000057' width='619.20' height='302.40' style='stroke-width: 1.16; stroke: none; fill: #FAF5EC;' />
+</g>
+<defs>
+  <clipPath id='cpNjIuMzB8NjAzLjI2fDMwLjkwfDI0NC45Mw=='>
+    <rect x='62.30' y='30.90' width='540.96' height='214.03' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNjIuMzB8NjAzLjI2fDMwLjkwfDI0NC45Mw==)'>
+<rect x='62.30' y='30.90' width='540.96' height='214.03' style='stroke-width: 1.16; stroke: none; fill: #FAF5EC;' />
+<polyline points='62.30,233.25 603.26,233.25 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='62.30,194.24 603.26,194.24 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='62.30,155.24 603.26,155.24 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='62.30,116.23 603.26,116.23 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='62.30,77.22 603.26,77.22 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<polyline points='62.30,38.22 603.26,38.22 ' style='stroke-width: 0.75; stroke: #E2DED2; stroke-linecap: butt;' />
+<rect x='288.51' y='30.90' width='78.00' height='214.03' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E2DED2; fill-opacity: 0.70;' />
+<polyline points='74.00,189.05 113.00,188.73 152.01,186.59 191.01,185.75 230.01,194.89 269.01,202.84 308.01,222.06 347.02,225.39 386.02,223.17 425.02,220.19 464.02,235.46 ' style='stroke-width: 1.81; stroke: #A3223F; stroke-linecap: butt;' />
+<polyline points='74.00,62.55 113.00,60.99 152.01,50.26 191.01,46.05 230.01,54.33 269.01,56.63 308.01,115.29 347.02,94.46 386.02,83.38 425.02,68.46 464.02,69.95 ' style='stroke-width: 1.81; stroke: #1F4A3A; stroke-linecap: butt;' />
+<circle cx='74.00' cy='189.05' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='113.00' cy='188.73' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='152.01' cy='186.59' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='191.01' cy='185.75' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='230.01' cy='194.89' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='269.01' cy='202.84' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='308.01' cy='222.06' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='347.02' cy='225.39' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='386.02' cy='223.17' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='425.02' cy='220.19' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='464.02' cy='235.46' r='2.59' style='stroke-width: 0.71; stroke: #A3223F; fill: #A3223F;' />
+<circle cx='74.00' cy='62.55' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='113.00' cy='60.99' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='152.01' cy='50.26' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='191.01' cy='46.05' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='230.01' cy='54.33' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='269.01' cy='56.63' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='308.01' cy='115.29' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='347.02' cy='94.46' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='386.02' cy='83.38' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='425.02' cy='68.46' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<circle cx='464.02' cy='69.95' r='2.59' style='stroke-width: 0.71; stroke: #1F4A3A; fill: #1F4A3A;' />
+<text x='470.65' y='238.82' style='font-size: 9.39px;fill: #A3223F; font-family: "Arial";' textLength='38.08px' lengthAdjust='spacingAndGlyphs'>1 night in</text>
+<text x='470.65' y='73.30' style='font-size: 9.39px;fill: #1F4A3A; font-family: "Arial";' textLength='42.77px' lengthAdjust='spacingAndGlyphs'>5 nights in</text>
+<line x1='62.30' y1='155.24' x2='603.26' y2='155.24' style='stroke-width: 0.85; stroke: #A6A09A; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw2MTkuMjB8MC4wMHwzMDIuNDA=)'>
+<text x='56.92' y='237.01' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='26.88px' lengthAdjust='spacingAndGlyphs'>-£100</text>
+<text x='56.92' y='198.00' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='21.03px' lengthAdjust='spacingAndGlyphs'>-£50</text>
+<text x='56.92' y='158.99' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='11.69px' lengthAdjust='spacingAndGlyphs'>£0</text>
+<text x='56.92' y='119.99' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>£50</text>
+<text x='56.92' y='80.98' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>£100</text>
+<text x='56.92' y='41.98' text-anchor='end' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>£150</text>
+<text x='74.00' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2015</text>
+<text x='113.00' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2016</text>
+<text x='152.01' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2017</text>
+<text x='191.01' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2018</text>
+<text x='230.01' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2019</text>
+<text x='269.01' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2020</text>
+<text x='308.01' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2021</text>
+<text x='347.02' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2022</text>
+<text x='386.02' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2023</text>
+<text x='425.02' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2024</text>
+<text x='464.02' y='257.83' text-anchor='middle' style='font-size: 10.50px;fill: #6E6E6E; font-family: "Arial";' textLength='23.38px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text x='332.78' y='271.62' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='112.95px' lengthAdjust='spacingAndGlyphs'>Year ending in March</text>
+<text transform='translate(24.54,137.92) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='183.41px' lengthAdjust='spacingAndGlyphs'>Net saving per household per year</text>
+<text x='62.30' y='21.98' style='font-size: 14.00px; font-weight: bold;fill: #1A1A1A; font-family: "Arial";' textLength='240.33px' lengthAdjust='spacingAndGlyphs'>Extra nights in, less a year of Netflix</text>
+<text x='62.30' y='288.56' style='font-size: 9.00px;fill: #6E6E6E; font-family: "Arial";' textLength='361.50px' lengthAdjust='spacingAndGlyphs'>Cost per outing from ONS Family Spending; Netflix Standard March list prices from Ofcom.</text>
+</g>
+</g>
+</svg>
