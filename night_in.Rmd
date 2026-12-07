@@ -1,6 +1,8 @@
 ---
-title: "Going out fell. What could streaming have saved?"
-pagetitle: "Going out fell. What could streaming have saved?"
+title: "Netflix and household spending"
+author: "Thomas Kirk"
+date: "7 December 2026"
+pagetitle: "Netflix and household spending"
 output:
   html_document:
     theme: null
@@ -12,35 +14,39 @@ output:
 ---
 
 ```{css, echo=FALSE}
-body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.35;
-       color: #444; background: #fff; margin: 0; padding: 16px 24px 40px 244px; max-width: 860px; }
-#TOC { position: fixed; top: 0; left: 0; bottom: 0; width: 190px; padding: 14px 12px;
-       background: #f7f7f7; border-right: 1px solid #ddd; font-size: 11px; overflow-y: auto; }
-#TOC::before { content: "Contents"; font-weight: bold; color: #222; }
-#TOC ul { list-style: none; margin: 6px 0 0 0; padding: 0; }
-#TOC li { margin: 6px 0; }
-#TOC a { color: #336699; text-decoration: none; font-weight: bold; }
-h1.title { font-size: 17px; color: #222; margin: 8px 0 10px 0; }
-h1 { font-size: 16px; color: #222; margin: 26px 0 8px 0; }
-h2 { font-size: 14px; color: #222; margin: 20px 0 8px 0; }
-#TOC ul ul { margin: 4px 0 0 10px; }
-#TOC ul ul a { font-weight: normal; }
-img { max-width: 100%; height: auto; }
-table { border-collapse: collapse; font-size: 12px; margin: 8px 0; }
-th, td { border: 1px solid #ccc; padding: 3px 8px; }
-th { background: #eee; color: #222; }
+@import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap");
+body { font-family: "Spectral", Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.7;
+       color: #363737; background: #fff; margin: 0 auto; padding: 48px 24px 80px; max-width: 680px; }
+h1.title { font-size: 36px; line-height: 1.15; font-weight: 600; color: #222; margin: 0 0 12px; }
+.summary { background: #FFF4E5; border-left: 4px solid #E8833A; border-radius: 6px; padding: 20px 24px;
+            margin: 14px 0 8px; }
+.summary p { margin: 0 0 12px; }
+.summary p:last-child { margin-bottom: 0; }
+.repo { font-size: 14px; color: #777; margin: 10px 0 0; }
+h4.author, h4.date { font-size: 14px; font-weight: 400; color: #777; margin: 2px 0; }
+#TOC { font-size: 12px; line-height: 1.45; position: fixed; top: 48px; width: 220px;
+       left: max(16px, calc(50% - 340px - 260px)); max-height: calc(100vh - 96px); overflow-y: auto; }
+#TOC ul { list-style: none; padding-left: 0; margin: 4px 0; }
+#TOC ul ul { padding-left: 14px; }
+#TOC li { margin: 4px 0; }
+#TOC a { color: #777; text-decoration: none; }
+#TOC a:hover { color: #222; }
+/* Without room beside the text, show the contents inline at the top. */
+@media (max-width: 1240px) {
+  #TOC { position: static; width: auto; max-height: none; font-size: 14px; border-top: 1px solid #e5e5e5;
+         border-bottom: 1px solid #e5e5e5; padding: 16px 0; margin: 0 0 40px; }
+}
+h1 { font-size: 26px; font-weight: 600; color: #222; line-height: 1.25; margin: 28px 0 10px; }
+h2 { font-size: 20px; font-weight: 600; color: #222; line-height: 1.3; margin: 24px 0 8px; }
+p, li { margin: 0 0 20px; }
+a { color: #363737; text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; margin: 24px auto 28px; }
+table { border-collapse: collapse; font-size: 13px; line-height: 1.4; margin: 16px 0 28px; }
+th, td { border-bottom: 1px solid #e5e5e5; padding: 6px 10px; text-align: left; }
+th { color: #222; font-weight: 600; }
 .table-wrap { overflow-x: auto; }
-pre { overflow-x: auto; }
-@media(max-width:760px) {
- body { padding: 16px 18px 32px; }
- #TOC { position: static; width: auto; border: 1px solid #ddd; padding: 12px; margin-bottom: 20px; }
- #TOC ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
- #TOC li { margin: 3px 0; }
-}
-@media print {
- #TOC { display: none; } body { padding: 0; max-width: none; font-size: 11pt; }
- a { color: inherit; } figure, table { break-inside: avoid; }
-}
+@media (max-width: 600px) { body { font-size: 15px; padding: 32px 18px 60px; } h1.title { font-size: 29px; } }
+@media print { #TOC { display: none; } body { max-width: none; } a { color: inherit; } figure, table { break-inside: avoid; } }
 ```
 
 ```{r setup, include=FALSE}
@@ -52,13 +58,9 @@ source("R/night_in_figures.R", local = TRUE)
 
 spec <- night_in_spec
 spending <- read_family_spending(spec, outing_lines)
-cpi <- read_annual_cpi(spec, outing_lines)
 population <- read_uk_households(spec)
-price_basket <- make_price_basket(spending, cpi, outing_lines, spec$years[1L])
-basket <- price_basket$basket
 takeup <- read_barb_takeup(spec)
-catering <- read_ons_catering(spec)
-series <- combine_annual_inputs(spending, cpi, population, price_basket, spec, takeup, catering)
+series <- combine_annual_inputs(spending, population, spec, takeup)
 base <- head(series, 1L)
 end <- tail(series, 1L)
 ```
@@ -113,23 +115,13 @@ activity_counts <- diary_share * spec$days_per_week / story$diary_days * story$w
 dimnames(activity_counts) <- list(series$fye, outing_lines$label)
 stopifnot(all(is.finite(activity_counts) & activity_counts >= 0), all(activity_counts[1L, ] > 0))
 annual_outings <- rowSums(activity_counts)
-weekly_counts <- activity_counts / story$weeks_per_year
-relative_price <- series$price_rel_t / base$price_rel_t
-price_only_outings <- annual_outings[1L] * relative_price ^ story$price_elasticity
-extra_streaming_reach <- series$takeup_any_t - base$takeup_any_t
-displaced_outings <- story$displaced_outings_per_year * extra_streaming_reach
-counterfactual_outings <- annual_outings + displaced_outings
-end_fall <- annual_outings[1L] - tail(annual_outings, 1L)
-price_fall <- annual_outings[1L] - tail(price_only_outings, 1L)
-gross_savings <- tail(displaced_outings, 1L) * story$cost_per_household_outing
 category_spend <- sapply(outing_lines$code, a1_column, field = "spend_week") * story$weeks_per_year
 colnames(category_spend) <- outing_lines$label
 activity_spend <- series$spend_t * story$weeks_per_year
 stopifnot(isTRUE(all.equal(unname(rowSums(category_spend)), activity_spend)))
 cash_per_outing <- activity_spend / annual_outings
-category_cost <- category_spend / activity_counts
 annual_subscription <- 12 * tail(subscription_monthly, 1L)
-nights_in <- c(1, 2, 5)
+nights_in <- c(1, 5)
 net_savings <- nights_in * tail(cash_per_outing, 1L) - annual_subscription
 netflix_households <- end$takeup_netflix_t * end$households
 uk_savings_bn <- net_savings * netflix_households / 1e9
@@ -139,31 +131,39 @@ net_savings_paths <- list(
 )
 break_even_nights <- annual_subscription / tail(cash_per_outing, 1L)
 household_size <- read_household_size(end$fye)
-same_outing_2025 <- cash_per_outing[1L] * tail(series$cpi_out_t, 1L) / series$cpi_out_t[1L]
-
-entertainment_rows <- spending[spending$code %in% story$entertainment_codes, ]
-stopifnot(all(table(entertainment_rows$fye) == length(story$entertainment_codes)))  # cinema, theatre, sport, clubs
-entertainment_cash <- as.numeric(tapply(entertainment_rows$spend_week, entertainment_rows$fye, sum))
-entertainment_real <- entertainment_cash * series$deflator_t
-real_spend_per_outing <- series$real_spend_t / annual_outings
-meal_and_drink_weight <- sum(basket$weight[basket$code %in% c(diary_report_spec$meal_line, diary_report_spec$drink_line)])
-rebase <- function(x) 100 * x / x[1L]
-price_indices <- lapply(series[unname(price_report_columns)], rebase)
-takeup_shares <- lapply(series[unname(takeup_report_columns)], percent)
-year_labels <- ifelse(series$covid, paste(series$fye, "(COVID)"), as.character(series$fye))
+period_years <- story$activity_period_years
+starts <- match(head(period_years, -1L), series$fye)
+ends <- match(tail(period_years, -1L), series$fye)
 
 print_table <- function(data) {
-  cat('<div class="table-wrap">\n',
-      as.character(knitr::kable(data, format = "html", row.names = FALSE)),
+  cat('<div class="table-wrap">\n', as.character(knitr::kable(data, format = "html", row.names = FALSE)),
       '\n</div>\n\n', sep = "")
 }
 
+page_text <- function(file, page) gsub("\\s+", " ", pdftools::pdf_text(file.path("data/raw", file))[page])
+recent_text <- page_text(viewing_spec$recent_source, viewing_spec$recent_page)
+early_text <- page_text(viewing_spec$early_source, viewing_spec$early_page)
+early_minutes <- as.numeric(strsplit(trimws(sub(".*?([0-9 ]+).*", "\\1",
+  sub(paste0(".*", gsub("([()+])", "\\\\\\1", viewing_spec$early_row)), "", early_text))), " ")[[1L]])
+screen_text <- page_text(viewing_spec$screen_source, viewing_spec$screen_page)
+stopifnot(
+  all(vapply(viewing_spec$recent_checks, grepl, logical(1L), x = recent_text, fixed = TRUE)),
+  all(vapply(viewing_spec$screen_checks, grepl, logical(1L), x = screen_text, fixed = TRUE)),
+  sum(viewing_spec$minutes_2025, na.rm = TRUE) == 4 * 60 + 23, length(early_minutes) == 6L
+)
+n_categories <- length(viewing_spec$categories)
+viewing <- data.frame(
+  year = rep(c("2010", "2015", "2025"), each = n_categories),
+  category = viewing_spec$categories,
+  minutes = c(early_minutes[1L], rep(NA, n_categories - 1L),
+              viewing_spec$screen_2015[["broadcast"]], NA, viewing_spec$svod_2017, NA,
+              viewing_spec$screen_2015[["unmatched"]] - viewing_spec$svod_2017,
+              viewing_spec$minutes_2025)
+)
+viewing_total <- tapply(viewing$minutes, viewing$year, sum, na.rm = TRUE)
+
 figures <- draw_night_in_figures(series, spec, list(
-  weekly_paths = list(
-    "Activity proxy" = annual_outings / story$weeks_per_year,
-    "Streaming reach held at 2015 level" = counterfactual_outings / story$weeks_per_year
-  ),
-  weekly_counts = weekly_counts,
+  viewing = viewing,
   cost_per_outing = unname(cash_per_outing),
   subscription_monthly = subscription_monthly,
   net_savings_paths = lapply(net_savings_paths, unname),
@@ -171,171 +171,120 @@ figures <- draw_night_in_figures(series, spec, list(
     "Outings per household" = annual_outings,
     "Households with any streaming service" = series$takeup_any_t
   ),
-  activity_period_years = story$activity_period_years,
-  spending_indices = list(
-    "Meals, drinks and admissions" = rebase(series$real_spend_t),
-    "Entertainment admissions" = rebase(entertainment_real),
-    "Outings" = rebase(annual_outings)
-  )
+  activity_period_years = story$activity_period_years
 ))
 ```
 
-Going out got **`r percent(change(relative_price))` dearer relative to other prices** between March 2015 and March 2025, and outings per household fell **`r percent(-change(annual_outings))`**. Under the price assumption below, higher prices explain about **`r percent(price_fall / end_fall, 0)` of the fall**. If each additional streaming household replaced `r story$displaced_outings_per_year` outings a year, that would free up about **`r pounds(gross_savings)` per UK household per year** in gross going-out spending at `r pounds(story$cost_per_household_outing)` an outing.
+::: {.summary}
+**What I was going to explain:** how better in-home entertainment makes households richer, and helps the economy grow, even if fewer people go to the pub.
 
-# How much did going out fall?
+**What I discovered:** one night watching Netfix saves a typical household up to £53, but streaming is not stopping people from going to the pub.
+:::
 
-Counting meals, drinks, cinema, theatre, spectator sport and clubs, a UK household made **`r number(annual_outings[1L])` outings a year** in 2015. That was **`r number(annual_outings[match(max(spec$pre_covid_years), series$fye)])`** in March 2020, when half of UK households already had streaming access, and **`r number(tail(annual_outings, 1L))`** in March 2025.
+<p class="repo">Code and data: <a href="https://github.com/thomaaass/netflix">github.com/thomaaass/netflix</a></p>
 
-```{r figure-activities, fig.cap="Outings per household per week by activity. The shaded years to March 2021 and 2022 are the COVID years.", fig.alt="Stacked areas show weekly outings per household, mostly meals and drinks out. The total is flat to 2020, collapses in the COVID years and recovers to below its 2015 level by 2025."}
-knitr::include_graphics(paste0(figures[["weekly"]], ".png"))
-```
+# Thesis
 
-ONS collects spending diaries for **two weeks**. Each household recording a meal, drink, cinema, theatre, sport or club purchase counts once per category over the fortnight, scaled to a year. Repeat visits within a category push the count down, and meals and drinks bought on the same night push it up. On this measure households made **`r number(end_fall)` fewer outings a year** in 2025 than in 2015, or `r number(tail(annual_outings, 1L) / story$weeks_per_year, 2)` a week, down from `r number(annual_outings[1L] / story$weeks_per_year, 2)`. Museums, zoos and attractions are left out as mainly family day trips. [ONS diary guide](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/methodologies/livingcostsandfoodsurveyqmi) · [Family Spending Table A1, 2015](data/raw/a1_financialyearending2015.xls)
+Progress involves destruction. Understandably, when companies measure their impact they tend to focus on what they create, not what they replace. It’s easier to measure money invested and jobs created, but when one firm displaces another, it’s important to look at the wider consequences, because re-allocation of resources is how the economy grows.
 
-# How much does a night out cost?
+Consider when quartz watches replaced mechanical ones. This was bad for the Swiss watchmakers, but good for the Japanese engineers replacing them. Just as important, however, was the consumer, who got a better watch for a fraction of the price. She no longer had to choose between a new watch and a new suit: she could afford both. Japanese engineers were not the only workers to benefit from quartz; local tailors did too.
 
-Each activity has its own Family Spending line. Dividing total spending across the six by total outings gives **about `r pounds(tail(cash_per_outing, 1L))` per household outing in 2025**, up from `r pounds(cash_per_outing[1L])` in 2015, in cash terms. A UK household averaged **`r number(household_size, 2)` people** in 2025, `r number(end$adults_t)` of them adults, so that is about `r pounds(tail(cash_per_outing, 1L) / household_size)` a person, though not everyone in a household goes on every outing. The same 2015 outing at 2025 prices would cost `r pounds(same_outing_2025)`, so households now spend less per outing than price rises alone imply. Repeat visits within a category push these costs up, and meals and drinks bought on the same night push them down. The streaming calculation below uses an assumed `r pounds(story$cost_per_household_outing)` an outing.
+This story plays out when innovation benefits consumers who end up richer in real terms, like inflation in reverse. This re-allocation of spending, in such a way that the consumer ends up with more overall, is how growth happens. This logic also applies to Netflix.
 
-```{r figure-cost, fig.cap="Annual household spending on the six activities divided by total outings, and the March list price of one month of Netflix Standard, in cash terms. Ofcom does not report the March 2016 to 2018 prices, so the 2015 price is carried forward.", fig.alt=paste0("Average cost per outing rises from ", pounds(cash_per_outing[1L]), " in 2015 to ", pounds(tail(cash_per_outing, 1L)), " in 2025, with a dip in the COVID years.")}
+The rise of streaming means staying at home, relative to going out, has become a lot more attractive. Streamers, therefore, are often blamed for the increasing propensity for people to stay at home, rather than go out and be social. This idea goes back to Robert Putnam’s *Bowling Alone*, which in 2000 blamed television for the same (alleged) phenomenon. If correct, better streaming could also be associated with less frequent pub and restaurant visits.
+
+Whether it’s true or not, if people are choosing to stay in (rather than being forced to, because of higher prices or lower incomes), economically, they’re better off. Consumers would be better entertained, and their savings from fewer pints or cinema tickets can be re-allocated towards other consumption.
+
+This raises two questions: How much does a night in save a UK household, relative to a night out? And to what extent can these savings be attributed to the rise of streaming?
+
+# The value of staying in
+
+From the ONS Family Spending Survey, we know the frequency of outings by household, and we know total spending on those activities. We’ll call these outings “nights out”, and they include restaurant or cafe meals, alcoholic drinks out, cinema and theatre visits, live shows, and sports. This compares to the monthly cost of Netflix.
+
+```{r figure-cost, fig.alt="Average cost per outing rises from about £41 in 2015 to £53 in 2025. A month of Netflix Standard rises in steps from £6.99 to £12.99."}
 knitr::include_graphics(paste0(figures[["cost"]], ".png"))
 ```
 
-If better streaming options meant a household spent **one more night in a year**, it would save about `r pounds(tail(cash_per_outing, 1L))` on going out, against `r pounds(annual_subscription)` for a year of Netflix Standard at the March 2025 price. That leaves **`r pounds(net_savings[1L])` per household**, so one night does not cover the subscription; it takes about `r number(break_even_nights)` nights. At two nights the net is `r pounds(net_savings[2L])`, and at five it is **`r pounds(net_savings[3L])` per household, or about £`r number(uk_savings_bn[3L])` billion a year** across the `r percent(end$takeup_netflix_t, 0)` of UK households with Netflix (`r number(netflix_households / 1e6)` million).
+To a London-based professional, £53 for a household night out in 2025 might seem too low, but a simple meal out, or a few alcoholic drinks, only costs £10-20 for one person, and a typical household includes only 2.4 people (1.9 adults). An annual Netflix subscription, for £156, pays for itself in just three nights out. (The marginal cost of an extra night of streaming is £0.)
 
-```{r figure-savings, fig.cap="Going-out spending saved by extra nights in at each year's cost per outing, less 12 months of Netflix Standard at that year's March list price. 2016 to 2018 use the 2015 price.", fig.alt=paste0("Net annual saving per household for one night in stays below zero, ending at ", pounds(net_savings[1L]), " in 2025. For five nights in it stays above zero, ending at ", pounds(net_savings[3L]), ".")}
+```{r figure-savings, fig.alt="Net annual saving per household after a year of Netflix: below zero for one night in, about £109 for five nights in by 2025."}
 knitr::include_graphics(paste0(figures[["savings"]], ".png"))
 ```
 
-# How much did prices go up?
+If, over the course of one entire year, Netflix displaces 5 nights out, that equates to £109 of savings per household. Across the 59% of UK households who subscribe to Netflix (17 million), that would be £1.9bn. Households could increase savings, spend more when they do go out (i.e., going out less often, but at nicer restaurants), or consume more of anything else.
 
-The price of the **fixed 2015 going-out basket** rose `r percent(change(series$cpi_out_t))` in cash terms. All consumer prices rose `r percent(change(series$cpi_all_t))`, making the basket **`r percent(change(relative_price))` more expensive relative to other purchases**. The ONS price indices track comparable goods and services, and the basket keeps the 2015 spending weights throughout. [ONS consumer price indices](data/raw/mm23.csv)
+But this is hypothetical. To assess how much streaming makes households richer, we need to assess to what degree streaming affects the frequency of going out.
 
-```{r figure-prices, fig.cap="The going-out basket weights the six activities by their 2015 spending shares. Each line starts at 100 in the year to March 2015.", fig.alt=paste0("The going-out basket rises to ", number(price_indices$cpi_out_t[nrow(series)]), " and all consumer prices to ", number(price_indices$cpi_all_t[nrow(series)]), ".")}
-knitr::include_graphics(paste0(figures[["prices"]], ".png"))
-```
+# Have nights out decreased?
 
-# How much do prices explain?
+From 2015 to 2025, nights out have decreased 23%, from 0.68 to 0.53 a week per household, while Netflix has increased from 14% to 59% of UK households.
 
-If a 1% higher relative price leads to about `r number(-story$price_elasticity, 2)`% fewer outings, the price rise accounts for **`r number(price_fall)` of the `r number(end_fall)` annual outings lost per household**. The remaining `r number(end_fall - price_fall)` outings per year reflect other changes over the decade, including COVID.
+But how much can we attribute to greater streaming? To do so, we should use elasticities to account for the decrease in the quantity of nights out attributable to higher prices, and the increase attributable to rising incomes. However, this would be a waste of time.
 
-I use `r number(story$price_elasticity, 2)` because Law, Smith and Cornelsen estimate a price response of −0.749 for food and non-alcoholic drinks bought at restaurants in Great Britain. Meals and drinks make up `r percent(meal_and_drink_weight)` of the going-out basket. Applying that purchase response to outing frequency is an assumption. [Law, Smith and Cornelsen, Table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC7615131/)
+If we actually look at household outings per week we can see that Bowling Alone is wrong.
 
-# What if streaming reach stayed at its 2015 level?
-
-Read “Netflix” here as all subscription streaming. Access grew from `r percent(base$takeup_any_t)` of households in 2015 to `r percent(end$takeup_any_t)` in 2025. COVID disrupted going out over that period, so the counterfactual takes the number of outings streaming displaced as an assumption.
-
-```{r figure-takeup, fig.cap="The any-service line is used in the calculation. The Netflix line shows access to that individual service. The year to March 2021 uses one published quarter.", fig.alt="Access to any subscription streaming service and to Netflix rose before the shaded COVID years, then grew more slowly."}
-knitr::include_graphics(paste0(figures[["takeup"]], ".png"))
-```
-
-Assume **`r story$displaced_outings_per_year` fewer outings per additional streaming household per year**. Apply that rate to the `r number(100 * tail(extra_streaming_reach, 1L))` percentage-point rise in reach. That means **about `r number(tail(displaced_outings, 1L), 0)` outings displaced per UK household per year** in 2025. Add them back to the observed activity proxy to get the counterfactual, keeping prices, COVID and other conditions as observed in each year.
-
-```{r figure-counterfactual, fig.cap="The counterfactual adds back the outings assumed displaced by the rise in streaming access. Both lines use the same conditions in each year, including the COVID years.", fig.alt="Two lines show the observed going-out proxy and the same proxy with streaming access held at its 2015 level. Both dip sharply during COVID, and the counterfactual sits slightly above the observed proxy by 2025."}
-knitr::include_graphics(paste0(figures[["counterfactual"]], ".png"))
-```
-
-In 2025 the activity proxy gives **`r number(tail(annual_outings, 1L))` outings a year per household**, compared with **`r number(tail(counterfactual_outings, 1L))`** if streaming reach had stayed at its 2015 level. At `r pounds(story$cost_per_household_outing)` per outing, the difference is **about `r pounds(gross_savings)` per UK household per year** in gross spending avoided. Netflix research on what viewers would otherwise have done could replace the displacement assumption.
-
-# Did spending shift towards more expensive outings?
-
-In Family Spending, real spending on entertainment admissions fell **`r percent(-change(entertainment_real))`**, from `r pounds(entertainment_real[1L], 2)` to `r pounds(tail(entertainment_real, 1L), 2)` per household per week. This covers cinema, live entertainment, spectator sports and clubs. Real spending across the full going-out basket fell **`r percent(-change(series$real_spend_t))`**. Dividing that spending by outings gives a proxy for spend per outing. It fell **`r percent(-change(real_spend_per_outing))`**, while the fixed basket price rose. [Family Spending Table A1](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends)
-
-```{r figure-entertainment-spend, fig.cap="Real weekly spending per household is adjusted using all-items CPI. Each spending series and outings start at 100 in 2015.", fig.alt="Outings and real spending on entertainment admissions and all going-out lines fall sharply in the COVID years. Both spending indices end below outings."}
-knitr::include_graphics(paste0(figures[["spending"]], ".png"))
-```
-
-National accounts catering spending per household was broadly flat in real terms as the share of survey households recording a meal out fell. That pattern is consistent with more spending per outing, though catering also includes takeaways, canteens and purchases by visitors. The spending measures give mixed evidence on higher spending per outing and leave open how households used any savings from streaming. [ONS Consumer Trends](https://www.ons.gov.uk/economy/nationalaccounts/satelliteaccounts/datasets/consumertrends)
-
-```{r figure-catering, fig.cap="Real catering spending per household, with the year to March 2015 set to 100.", fig.alt="The national accounts series ends near its 2015 level and the Family Spending survey series ends lower. The COVID years are shaded."}
-knitr::include_graphics(paste0(figures[["catering"]], ".png"))
-```
-
-```{r figure-activity-periods, fig.cap="Each series resets to 100 at the start of each period, with separate vertical ranges in each panel.", fig.alt="Three panels compare outings per household with the share of households with any streaming service. Streaming take-up rises in every period. Outings are flat from 2015 to 2020, fall sharply from 2020 to 2022 and partly recover from 2022 to 2025."}
+```{r figure-periods, fig.alt="Three panels: 2015–2020, 2020–2022 and 2022–2025. Streaming take-up rises in each. Outings rise slightly before the pandemic, collapse during it and rise again after."}
 knitr::include_graphics(paste0(figures[["periods"]], ".png"))
 ```
 
-```{r period-table, results='asis'}
-period_years <- story$activity_period_years
-starts <- match(head(period_years, -1L), series$fye)
-ends <- match(tail(period_years, -1L), series$fye)
-outing_change <- annual_outings[ends] - annual_outings[starts]
-streaming_change <- 100 * (series$takeup_any_t[ends] - series$takeup_any_t[starts])
-print_table(data.frame(
-  "Years to March" = paste(series$fye[starts], series$fye[ends], sep = "–"),
-  "Outings per household per year" = paste(number(annual_outings[starts]), "→", number(annual_outings[ends])),
-  "Change in outings" = number(outing_change),
-  "Households with any streaming service" = paste(percent(series$takeup_any_t[starts], 0), "→",
-                                                   percent(series$takeup_any_t[ends], 0)),
-  "Change in streaming (points)" = number(streaming_change),
-  "Change in outings per 10-point rise in streaming" = number(10 * outing_change / streaming_change),
-  check.names = FALSE
-))
+Prior to the pandemic, the share of households with any streaming service increased 33 percentage points, and the number of outings per household went up. After the pandemic, the share of households with any streaming service increased 2 percentage points, and the number of outings per household went up further still. The decrease in frequency that people go out is entirely due to the fall during the pandemic, which we never recovered from.
+
+Does this mean streaming is not causing people to stay at home? Not with 100% certainty, but it probably rules out any large effects. If there are smaller effects, assessing them would likely require subscriber data linked to some measure of going-out frequency.
+
+The fact that people are streaming more, and this is not making them go out less, suggests that Netflix is simply outcompeting broadcast TV. (How typical then, the streaming platform may be taxed to subsidise the production of its foe.)
+
+```{r figure-viewing, fig.alt="Stacked bars of minutes per person per day: 242 in 2010, 251 in 2015 and 263 in 2025. Broadcast TV shrinks; streaming and YouTube grow."}
+knitr::include_graphics(paste0(figures[["viewing"]], ".png"))
 ```
+
 
 # Appendix
 
-<details>
-<summary>Annual data and source definitions</summary>
+## Sources
 
-All figures use years ending in March. The real spending amounts are expressed in 2025 prices.
+- ONS, [Family Spending, Table A1](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends), years to March 2015–2025
+- ONS, [Families and Households 2025](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/datasets/familiesandhouseholdsfamiliesandhouseholds/current/familiesandhouseholdsuk2025.xlsx) and [Labour Force Survey A05](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/employmentunemploymentandeconomicinactivitybyagegroupseasonallyadjusteda05sa/current/a05sanov2026.xls)
+- Barb Establishment Survey, via [Barb](https://www.barb.co.uk/news/barb-releases-q1-2025-svod-subscriptions-data/), the [BFI](https://core-cms.bfi.org.uk/media/39354/download) and Ofcom
+- Ofcom Netflix prices: [2014 case study](https://www.ofcom.org.uk/siteassets/resources/documents/tv-radio-and-on-demand/broadcast-guidance/psb/psb3/8._netflix.pdf?v=334138), [Pricing trends 2020](https://www.ofcom.org.uk/__data/assets/pdf_file/0022/189112/pricing-trends-communication-services-report.pdf), [Pricing 2025](https://www.ofcom.org.uk/phones-and-broadband/bills-and-charges/pricing-and-consumer-engagement)
+- Ofcom viewing: [Communications Market Report 2016](https://www.ofcom.org.uk/__data/assets/pdf_file/0026/17495/uk_tv.pdf), [Media Nations 2018](https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-adults/media-nations-2018), [Media Nations 2026](https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/media-nations/2026/media-nations-2026-uk-report.pdf?v=423157)
+- All saved files: [data/sources.csv](https://github.com/thomaaass/netflix/blob/main/data/sources.csv)
 
-```{r cost-table, results='asis'}
-first <- 1L
-last <- nrow(series)
+## Cost of a night out
+
+- **Nights out:** six Family Spending lines: restaurant and café meals, alcoholic drinks out, cinema, theatre and shows, spectator sports, clubs. Each household that records a line in its two-week diary counts as one outing, scaled to a year (× 26). Repeat visits are missed; a meal and a drink on the same night count twice.
+- **Cost per night out:** annual spending on the six lines ÷ nights out = **`r pounds(tail(cash_per_outing, 1L))`** in 2025 (`r pounds(cash_per_outing[1L])` in 2015), cash terms.
+- **Household:** `r number(household_size, 2)` people and `r number(end$adults_t)` adults in 2025 (ONS); `r pounds(tail(cash_per_outing, 1L) / household_size)` a person.
+- **Netflix:** Standard plan, March list price. £6.99 in 2015, carried forward to 2018; £7.99 and £8.99 in 2019 and 2020; Ofcom's table from 2021. 2025: £12.99 a month, **`r pounds(annual_subscription)`** a year.
+- **Pays for itself:** `r pounds(annual_subscription)` ÷ `r pounds(tail(cash_per_outing, 1L))` = **`r number(break_even_nights)` nights**.
+
+## Net savings
+
+- **Net saving** = nights in × cost per night out − 12 × monthly Netflix price, each year.
+- **2025:** 5 × `r pounds(tail(cash_per_outing, 1L))` − `r pounds(annual_subscription)` = **`r pounds(net_savings[2L])`** per household (1 night: `r pounds(net_savings[1L])`).
+- **UK:** `r pounds(net_savings[2L])` × `r number(netflix_households / 1e6)` million Netflix households (`r percent(end$takeup_netflix_t, 0)` of `r number(end$households / 1e6)` million, Barb and ONS) = **£`r number(uk_savings_bn[2L])`bn**.
+- Assumes every displaced night out costs the average, and nothing is spent instead.
+
+## Nights out and streaming
+
+- **Nights out a week:** `r number(annual_outings[1L] / story$weeks_per_year, 2)` in 2015, `r number(tail(annual_outings, 1L) / story$weeks_per_year, 2)` in 2025, **`r percent(-change(annual_outings), 0)`** lower.
+- **Netflix:** `r percent(base$takeup_netflix_t, 0)` of UK households in 2015, `r percent(end$takeup_netflix_t, 0)` in 2025. **Any streaming service:** `r percent(base$takeup_any_t, 0)` to `r percent(end$takeup_any_t, 0)`. Barb counts all UK households, not just TV homes; each year averages the quarters to March.
+- **Periods:** each line resets to 100 at the start of the period.
+
+```{r period-table, results='asis'}
 print_table(data.frame(
-  "Activity" = c(colnames(category_cost), "All outings"),
-  "Spending per household, 2025" = pounds(c(category_spend[last, ], activity_spend[last])),
-  "Outings per household, 2025" = number(c(activity_counts[last, ], annual_outings[last])),
-  "Cost per outing, 2015" = pounds(c(category_cost[first, ], cash_per_outing[first])),
-  "Cost per outing, 2025" = pounds(c(category_cost[last, ], cash_per_outing[last])),
+  "Years to March" = paste(series$fye[starts], series$fye[ends], sep = "–"),
+  "Nights out a week" = paste(number(annual_outings[starts] / story$weeks_per_year, 2), "→",
+                              number(annual_outings[ends] / story$weeks_per_year, 2)),
+  "Any streaming service" = paste(percent(series$takeup_any_t[starts], 0), "→", percent(series$takeup_any_t[ends], 0)),
+  "Change (points)" = number(100 * (series$takeup_any_t[ends] - series$takeup_any_t[starts]), 0),
   check.names = FALSE
 ))
 ```
 
-```{r annual-measures, results='asis'}
-print_table(data.frame(
-  "Year to March" = year_labels,
-  "Outings per household per week" = number(annual_outings / story$weeks_per_year, 2),
-  "Price-only outings per household per week" = number(price_only_outings / story$weeks_per_year, 2),
-  "Outings at 2015 streaming reach per household per week" = number(counterfactual_outings / story$weeks_per_year, 2),
-  "Entertainment admissions cash £/week" = pounds(entertainment_cash, 2),
-  "Entertainment admissions real £/week" = pounds(entertainment_real, 2),
-  "All going-out spending real £/week" = pounds(series$real_spend_t, 2),
-  "All consumer prices (index)" = number(price_indices$cpi_all_t),
-  "Restaurant and café prices (index)" = number(price_indices$D7EW),
-  "Going-out basket (index)" = number(price_indices$cpi_out_t),
-  "Relative going-out price (index)" = number(price_indices$price_rel_t),
-  setNames(takeup_shares, c("Any subscription streaming service", "Netflix specifically")),
-  "Barb quarters observed" = series$takeup_quarters_t,
-  "National accounts catering (cash £)" = pounds(series$catering_accounts_cash_t),
-  "National accounts catering (real £)" = pounds(series$catering_accounts_real_t),
-  "National accounts catering (real index)" = number(series$catering_accounts_index_t),
-  "Survey catering (cash £)" = pounds(series$catering_survey_cash_t),
-  "Survey catering (real £)" = pounds(series$catering_survey_real_t),
-  "Survey catering (real index)" = number(series$catering_survey_index_t),
-  "Households recording a meal out" = percent(series$meal_recording_share_t),
-  "Households recording an alcoholic drink out" = percent(series$drink_recording_share_t),
-  check.names = FALSE
-))
-```
+## Viewing time
 
-- **Prices.** The ONS all-items index (`D7BT`) and restaurant and café index (`D7EW`) use April to March averages. The going-out basket uses the same 2015 spending weights for the six activities. The relative basket divides its price index by the all-items index. [ONS consumer prices](data/raw/mm23.csv)
-- **Streaming.** Barb measures household access, including free trials where covered. The annual figures give equal weight to the available quarters. [Barb quarterly tables](data/raw/barb_2018_guide.pdf) · [Ofcom Media Nations, Figure 28](data/raw/ofcom_media_nations_2026.pdf) · [Source register](data/sources.csv)
-- **Catering spending.** Class 11.1 covers restaurants, cafés, pubs, takeaways and canteens, and the Consumer Trends series includes spending by overseas visitors in the UK. Cash is spending at each year’s prices. Real amounts use prices for the year to March 2025 and the same Consumer Trends deflator for both sources. [ONS Consumer Trends](https://www.ons.gov.uk/economy/nationalaccounts/satelliteaccounts/datasets/consumertrends) · [ONS household expenditure definitions](https://www.ons.gov.uk/economy/nationalaccounts/satelliteaccounts/methodologies/definitionsandconventionsforukhouseholdfinalconsumptionexpenditure) · [Family Spending Table A1](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends)
-- **Diary shares.** Each share uses the published number of survey households that recorded the item at least once in their two-week diary, divided by the published sample count. The total recording count matches the separately printed sample size in all `r nrow(series)` tables. [Family Spending Table A1, 2015](data/raw/a1_financialyearending2015.xls) · [Family Spending Table A1, 2025](data/raw/spending_fye2025.xlsx)
-- **Household counts.** National accounts catering is divided by the ONS April to June household estimate for each named year. [ONS household counts, Table 5](data/raw/families_and_households_2025.xlsx)
-
-[Source register](data/sources.csv)
-
-</details>
-
-<details>
-<summary>Diary shares in their original units</summary>
-
-Shading marks the years to March 2021 and 2022.
-
-```{r figure-diary, fig.cap="Shares of survey households recording a meal or an alcoholic drink out during their two-week diary.", fig.alt="Line chart of the shares of surveyed households recording restaurant or café meals and alcoholic drinks away from home. Both shares are lower in 2025 than in 2015 and the COVID years are shaded."}
-knitr::include_graphics(paste0(figures[["diary"]], ".png"))
-```
-
-</details>
+- Minutes per person aged 4+ per day, Barb via Ofcom.
+- **2010:** broadcast TV on TV sets only (`r number(viewing_total[["2010"]], 0)`).
+- **2015:** all TV set use (`r number(viewing_total[["2015"]], 0)`). Streaming was not measured, so it is set at Ofcom's 2017 all-device figure of `r number(viewing_spec$svod_2017, 0)` minutes, taken out of the unidentified TV set time. This overstates 2015 streaming. The rest of that time is mostly games consoles.
+- **2025:** all video at home, all devices (`r number(viewing_total[["2025"]], 0)`), excluding games consoles; `r number(viewing_spec$minutes_2025[3L], 0)` minutes of subscription streaming.
+- Phones, tablets and computers are missing in 2010 and 2015.

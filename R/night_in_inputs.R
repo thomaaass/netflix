@@ -21,7 +21,7 @@ published_number <- function(value) {
 }
 
 read_family_spending <- function(spec, lines, raw = "data/raw") {
-  keys <- c(lines$code, "Total expenditure", catering_report_spec$survey_line)
+  keys <- c(lines$code, "Total expenditure")
   do.call(rbind, lapply(seq_along(spec$years), function(i) {
     year <- spec$years[i]
     path <- file.path(raw, spec$spending_files[i])
@@ -39,18 +39,12 @@ read_family_spending <- function(spec, lines, raw = "data/raw") {
     count_column <- which(sheet == "Recording", arr.ind = TRUE)[1, 2]
     error_column <- which(sheet == "Percentage", arr.ind = TRUE)[1, 2]
     stopifnot(identical(unname(c(count_column, error_column)), spending_column + c(2L, 3L)))
-    sample_cell <- find_cell(sheet, diary_report_spec$sample_label, source)
+    sample_cell <- find_cell(sheet, "Total number of households", source)
     sample_size <- published_number(sheet[sample_cell[1L], count_column])
     stopifnot(is.finite(sample_size), sample_size > 0)
 
     do.call(rbind, lapply(keys, function(key) {
-      cell <- if (key == catering_report_spec$survey_line) {
-        # The class code also occurs as a number in the expenditure columns.
-        label_cell <- find_cell(sheet, catering_report_spec$survey_label, source)
-        c(label_cell[1L], label_cell[2L] - 1L)
-      } else {
-        find_cell(sheet, key, source)
-      }
+      cell <- find_cell(sheet, key, source)
       stopifnot(sheet[cell[1L], cell[2L]] == key)
       row <- cell[1]
       label <- if (key == "Total expenditure") key else sheet[row, cell[2] + 1L]
@@ -71,64 +65,6 @@ read_family_spending <- function(spec, lines, raw = "data/raw") {
       )
     }))
   }))
-}
-
-read_ons_catering <- function(spec, catering = catering_report_spec, raw = "data/raw") {
-  text <- readLines(file.path(raw, catering$file), encoding = "UTF-8", warn = FALSE)
-  titles <- scan(text = text[1L], what = character(), sep = ",", quiet = TRUE)
-  ids <- scan(text = text[2L], what = character(), sep = ",", quiet = TRUE)
-  columns <- match(c(catering$cash_series, catering$volume_series), ids)
-  stopifnot(
-    ids[1L] == "CDID", !anyNA(columns),
-    identical(titles[columns], c("11.1 Catering services CP NSA £m", "11.1 Catering services CVM NAYear NSA £m"))
-  )
-  classes <- rep("NULL", length(ids))
-  classes[c(1L, columns)] <- "character"
-  data <- read.csv(
-    text = text[grepl('^"[0-9]{4} Q[1-4]",', text)], header = FALSE,
-    col.names = c("period", ids[-1L]), colClasses = classes, check.names = FALSE
-  )
-  stopifnot(!anyDuplicated(data$period))
-  values <- cbind(
-    cash = published_number(data[[catering$cash_series]]),
-    volume = published_number(data[[catering$volume_series]])
-  )
-  totals <- vapply(spec$years, function(year) {
-    quarters <- c(paste(year - 1L, paste0("Q", 2:4)), paste(year, "Q1"))
-    amounts <- values[match(quarters, data$period), , drop = FALSE]
-    stopifnot(all(is.finite(amounts) & amounts > 0))
-    colSums(amounts) * catering$gbp_per_unit
-  }, c(cash = 0, volume = 0))
-  data.frame(fye = spec$years, cash_gbp = totals["cash", ], volume_gbp = totals["volume", ])
-}
-
-read_annual_cpi <- function(spec, lines, raw = "data/raw") {
-  text <- readLines(file.path(raw, "mm23.csv"), encoding = "UTF-8", warn = FALSE)
-  ids <- scan(text = text[2L], what = character(), sep = ",", quiet = TRUE)
-  requested <- unique(c(spec$all_items, lines$cpi))
-  stopifnot(ids[1L] == "CDID", all(requested %in% ids))
-
-  monthly_csv <- text[grepl('^"[0-9]{4} [A-Z]{3}",', text)]
-  classes <- rep("NULL", length(ids))
-  classes[c(1L, match(requested, ids))] <- "character"
-  monthly <- read.csv(
-    text = monthly_csv, header = FALSE, col.names = c("month", ids[-1L]),
-    colClasses = classes, check.names = FALSE, na.strings = c("", "..")
-  )
-  monthly[requested] <- lapply(monthly[requested], published_number)
-  dates <- data.frame(
-    year = as.integer(substr(monthly$month, 1L, 4L)),
-    month = match(substr(monthly$month, 6L, 8L), toupper(month.abb))
-  )
-  stopifnot(!anyNA(dates))
-  fye <- dates$year + (dates$month >= 4L)
-
-  annual <- lapply(spec$years, function(year) {
-    rows <- fye == year
-    stopifnot(identical(sort(dates$month[rows]), 1:12), !anyNA(monthly[rows, requested]))
-    colMeans(monthly[rows, requested])
-  })
-  data.frame(fye = spec$years, do.call(rbind, annual), check.names = FALSE)
 }
 
 read_uk_households <- function(spec, raw = "data/raw") {

@@ -2,10 +2,7 @@
 night_in_spec <- list(
   years = 2015:2025,
   covid_years = 2021:2022,
-  pre_covid_years = 2015:2020,
-  days_per_year = 365,
   days_per_week = 7L,
-  all_items = "D7BT",
   spending_files = c(
     sprintf("a1_financialyearending%d.xls", 2015:2018),
     "spending_fye2001tofye2019.xlsx",
@@ -13,12 +10,11 @@ night_in_spec <- list(
   )
 )
 
-# The six going-out activities, their Family Spending lines and the CPI class used for each price.
+# The six going-out activities and their Family Spending lines.
 outing_lines <- data.frame(
   code = c("11.1.1", "11.1.2", "9.4.2.1", "9.4.2.2", "9.4.1.1", "9.4.4.1"),
   label = c("Restaurant or café meals", "Alcoholic drinks out", "Cinema visits",
             "Theatre, concerts and shows", "Spectator sports", "Clubs, dances and bingo"),
-  cpi = c("D7EW", "D7EW", "D7FI", "D7FI", "D7FH", "D7FH"),
   stringsAsFactors = FALSE
 )
 
@@ -30,51 +26,13 @@ adult_population_codes <- c(
   active_16_17 = "YBZL", inactive_16_17 = "YCAS"
 )
 
-# Report price changes from the unrounded March-year observations. Rebase each
-# series to its FYE 2015 value for comparison, including the relative basket.
-price_report_columns <- c(
-  "All consumer prices" = "cpi_all_t",
-  "Restaurant and café prices" = "D7EW",
-  "Going-out basket" = "cpi_out_t",
-  "Going-out basket relative to all prices" = "price_rel_t"
-)
-
-# Report annual household access as shares and endpoint changes in percentage points.
-takeup_report_columns <- c("Any subscription streaming service" = "takeup_any_t", "Netflix" = "takeup_netflix_t")
-
-# Compare catering class 11.1 in Consumer Trends and Family Spending. Sum the
-# unadjusted national accounts quarters from April to March and divide by the
-# existing household counts. Convert the weekly survey amounts with 365 / 7.
-# Use the national accounts current-to-volume ratio for both sources and
-# express real pounds at FYE 2025 prices. Both real indices start at FYE 2015.
-catering_report_spec <- list(
-  file = "ons_consumer_trends_202609.csv",
-  cash_series = "ADIG", volume_series = "ADML", survey_line = "11.1", survey_label = "Catering services",
-  gbp_per_unit = 1e6
-)
-
-# Divide the rounded A1 counts by the published sample size for the two-week
-# diary. Use a separate share for each line, since the households can overlap.
-diary_report_spec <- list(
-  sample_label = "Total number of households",
-  meal_line = "11.1.1", drink_line = "11.1.2"
-)
-
 # Count outings per household per year as the sum of the six activities: one
 # occasion per recording household per two-week diary. Museums, zoos and
-# attractions are left out as mainly family day trips. Apply the price
-# elasticity to the fixed-basket relative price. Assume four displaced outings a
-# year per additional streaming household, added back at each year's observed
-# conditions to show outings at 2015 streaming reach.
+# attractions are left out as mainly family day trips.
 going_out_story_spec <- list(
   activity_period_years = c(2015L, 2020L, 2022L, 2025L),
   diary_days = 14L,
-  weeks_per_year = 52,
-  # Law, Smith and Cornelsen (2022), restaurant food and non-alcoholic drinks.
-  price_elasticity = -0.75,
-  displaced_outings_per_year = 4L,
-  cost_per_household_outing = 40,
-  entertainment_codes = outing_lines$code[startsWith(outing_lines$code, "9.")]
+  weeks_per_year = 52
 )
 
 # Use Barb household access, including free trials where the survey counted them.
@@ -116,4 +74,30 @@ netflix_price_spec <- list(
   recent_source = "ofcom_pricing_2025_data.csv", recent_plan = "Netflix Standard",
   rise_source = "ofcom_pricing_trends_2020.pdf",
   rise_text = "standard \\(up £1 to £8.99\\)"
+)
+
+# In-home video viewing, minutes per person aged 4+ per day, all from Barb via
+# Ofcom. 2010 is broadcast TV on TV sets (2016 UK TV charts, key metrics; other
+# TV set use was not reported). 2015 is total TV screen time (2016 TV report,
+# Figure 2.42): broadcast viewing up to 28 days after airing, plus "unmatched"
+# TV set use, which includes Netflix and other SVoD, apps and gaming. 2025 is
+# Media Nations 2026 Figure 11, all devices at home, excluding console gaming.
+# 2015 streaming borrows Ofcom's 2017 figure, see svod_2017 below.
+# Chart numbers not in the PDF text are typed here and checked against totals.
+viewing_spec <- list(
+  recent_source = "ofcom_media_nations_2026.pdf", recent_page = 18L,
+  recent_checks = c("4 hours 23", "1 hour and 51 minutes", "28 minutes per person per day",
+                    "42 minutes per person per", "51 minutes per day"),
+  early_source = "ofcom_cmr_2016_uk_tv_charts.pdf", early_page = 2L,
+  early_row = "Minutes spent watching TV per day (per person aged 4+)",
+  screen_source = "ofcom_cmr_2016_uk_tv.pdf", screen_page = 46L,
+  screen_checks = c("252 251 Total TV screen time", "27 30 Unmatched", "193 188"),
+  screen_2015 = c(broadcast = 251 - 30, unmatched = 30),
+  # Ofcom has no 2015 streaming figure. Media Nations 2018 (corrected 11 March
+  # 2019) gives 18 minutes of SVoD a day in 2017, on and off the TV set. It is
+  # taken out of the 2015 unmatched minutes as a stand-in, overstating 2015.
+  svod_2017 = 18,
+  categories = c("Live and recorded TV", "Broadcaster on-demand", "Subscription streaming",
+                 "YouTube and video sharing", "Other TV set use"),
+  minutes_2025 = c(111, 28, 42, 51, 31)
 )
