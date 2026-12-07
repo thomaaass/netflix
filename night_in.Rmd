@@ -22,7 +22,7 @@ h1.title { font-size: 36px; line-height: 1.15; font-weight: 600; color: #222; ma
             margin: 14px 0 8px; }
 .summary p { margin: 0 0 12px; }
 .summary p:last-child { margin-bottom: 0; }
-.repo { font-size: 14px; color: #777; margin: 10px 0 0; }
+.repo { font-size: 14px; color: #777; margin: 8px 0 -14px; }
 h4.author, h4.date { font-size: 14px; font-weight: 400; color: #777; margin: 2px 0; }
 #TOC { font-size: 12px; line-height: 1.45; position: fixed; top: 48px; width: 220px;
        left: max(16px, calc(50% - 340px - 260px)); max-height: calc(100vh - 96px); overflow-y: auto; }
@@ -38,7 +38,9 @@ h4.author, h4.date { font-size: 14px; font-weight: 400; color: #777; margin: 2px
 }
 h1 { font-size: 26px; font-weight: 600; color: #222; line-height: 1.25; margin: 28px 0 10px; }
 h2 { font-size: 20px; font-weight: 600; color: #222; line-height: 1.3; margin: 24px 0 8px; }
-p, li { margin: 0 0 20px; }
+p { margin: 0 0 20px; }
+li { margin: 0 0 6px; }
+ul { margin: 0 0 20px; }
 a { color: #363737; text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 3px; }
 img { max-width: 100%; height: auto; display: block; margin: 24px auto 28px; }
 table { border-collapse: collapse; font-size: 13px; line-height: 1.4; margin: 16px 0 28px; }
@@ -191,7 +193,7 @@ Consider when quartz watches replaced mechanical ones. This was bad for the Swis
 
 This story plays out when innovation benefits consumers who end up richer in real terms, like inflation in reverse. This re-allocation of spending, in such a way that the consumer ends up with more overall, is how growth happens. This logic also applies to Netflix.
 
-The rise of streaming means staying at home, relative to going out, has become a lot more attractive. Streamers, therefore, are often blamed for the increasing propensity for people to stay at home, rather than go out and be social. This idea goes back to Robert Putnam’s *Bowling Alone*, which in 2000 blamed television for the same (alleged) phenomenon. If correct, better streaming could also be associated with less frequent pub and restaurant visits.
+The rise of streaming means staying at home, relative to going out, has become a lot more attractive. Streamers, therefore, are [often](https://www.theatlantic.com/magazine/archive/2025/02/american-loneliness-personality-politics/681091/) [blamed](https://www.nytimes.com/2016/04/12/t-magazine/is-staying-in-the-new-going-out.html) for the increasing propensity for people to stay at home, rather than go out and be social. This idea goes back to Robert Putnam’s *Bowling Alone*, which in 2000 blamed television for the same (alleged) phenomenon. If correct, better streaming could also be associated with less frequent pub and restaurant visits.
 
 Whether it’s true or not, if people are choosing to stay in (rather than being forced to, because of higher prices or lower incomes), economically, they’re better off. Consumers would be better entertained, and their savings from fewer pints or cinema tickets can be re-allocated towards other consumption.
 
@@ -205,7 +207,7 @@ From the ONS Family Spending Survey, we know the frequency of outings by househo
 knitr::include_graphics(paste0(figures[["cost"]], ".png"))
 ```
 
-To a London-based professional, £53 for a household night out in 2025 might seem too low, but a simple meal out, or a few alcoholic drinks, only costs £10-20 for one person, and a typical household includes only 2.4 people (1.9 adults). An annual Netflix subscription, for £156, pays for itself in just three nights out. (The marginal cost of an extra night of streaming is £0.)
+Because the marginal cost of an extra night of streaming is £0, the savings of staying in are up to £53 (less the cost of snacks). To a London-based professional, £53 for a household night out in 2025 might seem too low, but a simple meal out, or a few alcoholic drinks, only costs £10-20 for one person, and a typical household includes only 2.4 people (1.9 adults). An annual Netflix subscription, for £156, pays for itself in just three nights out.
 
 ```{r figure-savings, fig.alt="Net annual saving per household after a year of Netflix: below zero for one night in, about £109 for five nights in by 2025."}
 knitr::include_graphics(paste0(figures[["savings"]], ".png"))
